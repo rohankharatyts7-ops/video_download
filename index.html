@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Video Share</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f9f9f9;
+    }
+    h1, h2 {
+      color: #333;
+    }
+    input, button {
+      margin: 10px;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 6px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    input[type="file"] {
+      background: none;
+      color: #333;
+    }
+    video {
+      width: 320px;
+      margin: 10px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .video-box {
+      background: white;
+      display: inline-block;
+      padding: 15px;
+      margin: 10px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .download-btn {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 6px 12px;
+      background-color: #28a745;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+    .download-btn:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎥 Upload and Download Videos</h1>
+
+  <!-- Upload Form -->
+  <form action="/upload" method="POST" enctype="multipart/form-data">
+    <input type="file" name="video" accept="video/*" required>
+    <button type="submit">Upload</button>
+  </form>
+
+  <h2>Available Videos</h2>
+  <div id="videos"></div>
+
+  <script>
+    // Fetch list of videos from the server
+    fetch('/videos')
+      .then(res => res.json())
+      .then(videos => {
+        const div = document.getElementById('videos');
+        videos.forEach(v => {
+          div.innerHTML += `
+            <div class="video-box">
+              <video controls src="/uploads/${v}"></video><br>
+              <a class="download-btn" href="/uploads/${v}" download>⬇ Download Video</a>
+            </div>`;
+        });
+      })
+      .catch(err => console.error('Error loading videos:', err));
+  </script>
+</body>
+</html>
